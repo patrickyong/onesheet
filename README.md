@@ -1,1 +1,51 @@
-# onesheet
+# Onesheet
+
+A complete spreadsheet in a single HTML file. The app and your data travel together: no server, no install, no account, and it works offline.
+
+Download [`onesheet.html`](onesheet.html) and open it in Chrome or Edge. Click **Save to this file** and pick that same file once; after that every change is written back into it as you type. Firefox and Safari cannot write to files, so there Ctrl+S downloads an updated copy.
+
+## Features
+
+- Over 100 functions, including `SUMIFS`, `XLOOKUP`, `SUMPRODUCT`, date and loan functions, with suggestions as you type
+- Multiple sheets, undo, drag to fill, sort, filter, frozen rows and columns, find and replace
+- Number formats, colors, borders, text sizes and wrapping
+- Import and export `.xlsx` and `.csv`; copy and paste with Excel and Google Sheets
+- Unsaved changes are kept in the browser, and if the file changed elsewhere you choose which version to keep
+- Light and dark themes, and a layout that works on phones
+
+Not included yet: charts, merged cells, conditional formatting, pivot tables, and functions that fill several cells (`FILTER`, `UNIQUE`).
+
+## For scripts and AI agents
+
+The workbook is plain JSON in the `<script id="onesheet-doc">` block, one spreadsheet row per line. Edit that block and an open copy that is connected to the file reloads it. The comment at the top of the file documents the format. In the browser console, see `window.onesheet`.
+
+## Development
+
+Edit the files in `src/`, then rebuild with Python 3 (no packages needed):
+
+```bash
+python3 build.py
+```
+
+| File | What it holds |
+|---|---|
+| `src/engine.js` | Values, number formats, formula parser and functions |
+| `src/model.js` | Workbook, undo, inserting and deleting, fill, sort |
+| `src/xlsx.js` | `.xlsx` reading and writing |
+| `src/app.js` | Grid drawing, editing, menus, clipboard |
+| `src/file.js` | Saving, conflicts, drafts, import and export |
+| `src/doc.py` | The sample workbook |
+
+The tests need Node.js and Playwright with Chromium:
+
+```bash
+npm install --no-save playwright && npx playwright install chromium
+```
+
+```bash
+node tests/sheet.test.js && node tests/file.test.js
+```
+
+## Credits
+
+Inspired by [offidia](https://github.com/cr545l/offidia), a note-taking app in one HTML file. Onesheet shares the idea, not the code.

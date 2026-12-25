@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  ONESHEET: a spreadsheet in one HTML file. The app and the workbook travel together.
+
+  The workbook is the JSON in the script block with id "onesheet-doc", near the end of this file.
+  Scripts and AI agents may edit that block directly; an open copy that is connected to the file reloads it.
+
+  sheets[].cells   { "A1": "text", "B1": 12.5, "C1": true, "D1": "=B1*2" }   A string starting with = is a formula.
+                   To store text that starts with = or ', put one ' in front. Dates are day numbers (1 = 1899-12-31)
+                   plus a date format such as "yyyy-mm-dd" in the cell's style.
+  sheets[].styles  [ ["A1:D1", { "b": true, "bg": "green" }], ... ]
+                   b i u s = bold italic underline strike, c = text color, bg = fill, al = left|center|right, w = wrap,
+                   fs = font size in px, nf = Excel number format, bt br bb bl = borders. Colors are gray red orange
+                   yellow green blue purple pink, or #rrggbb.
+  Also: rows, cols, freeze [rows, cols], colW { "A": 120 }, rowH { "1": 40 }, filter { range, hide }.
+  Write every "<" inside the JSON as \u003c. In the browser console, see window.onesheet.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onesheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23157a5b'/%3E%3Cpath d='M3 12h26M12 12v17' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<header id="top">
+  <button id="file" class="ghost" aria-haspopup="menu"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6"/><path d="M3 12h26M12 12v17"/></svg><span>File</span></button>
+  <input id="title" aria-label="Workbook title" maxlength="120" spellcheck="false">
+  <span class="grow"></span>
+  <span id="status" role="status"></span>
+  <button id="connect" class="primary">Save to this file</button>
+</header>
+<div id="tools" role="toolbar" aria-label="Formatting"></div>
+<div id="fbar">
+  <input id="name" aria-label="Cell address. Type one to go there" spellcheck="false" autocomplete="off">
+  <span id="fx" aria-hidden="true">fx</span>
+  <textarea id="fin" rows="1" aria-label="Cell content" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<main id="grid">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div id="scr"><div id="size"></div></div>
+  <textarea id="ed" rows="1" aria-label="Spreadsheet grid. Type to edit the selected cell" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  <div id="find" hidden><input id="fq" placeholder="Find" aria-label="Find"><input id="fr" placeholder="Replace with" aria-label="Replace with"><span id="fn"></span><button data-f="prev" aria-label="Previous match">↑</button><button data-f="next" aria-label="Next match">↓</button><button data-f="one">Replace</button><button data-f="all">Replace all</button><button data-f="x" aria-label="Close">✕</button></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</main>
+<footer id="foot">
+  <button id="add" class="ghost" aria-label="Add a sheet">+</button>
+  <div id="tabs" role="tablist"></div>
+  <div id="stats"></div>
+</footer>
+<div id="sugg" hidden></div>
+<div id="pop" hidden></div>
+<div id="toasts" role="status"></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="pick" accept=".xlsx,.csv,.tsv,.txt,.html" hidden>
+<div id="print"></div>
+<script type="application/onesheet+json" id="onesheet-doc">/*DOC*/</script>
+<script id="onesheet-app">
+/*JS*/
+</script>
+</body>
+</html>
