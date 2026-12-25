@@ -24,7 +24,8 @@ Click a cell in a table with a task name, a start date, and an end date or numbe
 - A task with no end date is a milestone. End dates count as working on that day.
 - **Depends on** holds task names or IDs, separated by commas. Tasks that would start too early move along when you drag; a red arrow marks one that still does.
 - Dates worked out by a formula are never overwritten. Fill a task's cell with a color to color its bar.
-- The chart is not part of `.xlsx` exports or printouts.
+- Exporting to `.xlsx` adds a sheet for each chart, such as “Project Gantt”. It is linked to the task table, so bars, progress and milestones follow when dates change in Excel. Dependency arrows are not drawn there. Importing the file back restores the chart.
+- Printing from Onesheet prints the table only; to print a chart, print it from the exported file.
 
 ## For scripts and AI agents
 
