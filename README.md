@@ -49,3 +49,7 @@ node tests/sheet.test.js && node tests/file.test.js
 ## Credits
 
 Inspired by [offidia](https://github.com/cr545l/offidia), a note-taking app in one HTML file. Onesheet shares the idea, not the code.
+
+## License
+
+[MIT](LICENSE)
