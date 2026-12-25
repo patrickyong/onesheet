@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Onesheet",
+  "version": "1.0.0",
+  "description": "A spreadsheet in the side panel, one click or shortcut away on any page. Works offline and keeps your data in this browser.",
+  "homepage_url": "https://github.com/patrickyong/onesheet",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs6yg058t73MMpPH7fb0Iv0xXSVad86dzeLCBtZDd90DZUpRoS+D/el+EGy5XHP1vJeYpkjIYt/9+ANCsrmsvUa0xDPb7iXP3el6mZXUplanAu0LkBFTgpb1FNnt2QEIWxafKXV31N/T82vBtEt6iJQUJZQFSdC8H3/DXgHiTnVPlpHQJWAePaOFgQNa3vMEKRXS5RjgDWYzm7Q0CXijFwZlUKMJXKjwJALiY5CxkqZpvwbQEPYRNQ7dL0NYYwTWZ0AXts+KWgtv7y5pHDh8Rn8/7TJT2mzjMzk6OrpBRsAnNL2iE/4Io+ShtZwA/+Vit+UG4KJqds9GyfOc7KXuaGQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage"],
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Onesheet" },
+  "side_panel": { "default_path": "sheet.html?panel" },
+  "background": { "service_worker": "background.js" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+S" } } }
+}

@@ -25,6 +25,20 @@ For an empty workbook, choose **File › New blank workbook**.
 
 **Firefox and Safari** cannot write to files on your computer. Everything else works there, and Ctrl+S (⌘S on a Mac) downloads an updated copy.
 
+## Browser extension
+
+Keep a sheet one shortcut away. The extension opens Onesheet in a side panel next to any page, in Chrome or Edge.
+
+1. Download this repository (**Code › Download ZIP**) and unzip it somewhere you will keep it.
+2. Go to `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `extension` folder.
+
+Press **Alt+Shift+S** (Option+Shift+S on a Mac) or click the Onesheet button to open the panel, and again to close it. You can change the shortcut at `chrome://extensions/shortcuts`.
+
+- The panel always opens the same workbook, and saves as you type. The File menu can also open it in a full tab; the two stay in sync.
+- The workbook is kept in this browser only, separate from any Onesheet files you have. **Removing the extension deletes it**, so use **File › Download a copy** for backups.
+- The extension cannot read the pages you visit, and sends nothing anywhere.
+
 ## What it does
 
 <picture>
@@ -90,7 +104,7 @@ onesheet.doc()             // the whole workbook as JSON
 
 ## Development
 
-Edit the files in `src/`, then rebuild `onesheet.html`. This needs only Python 3:
+Edit the files in `src/`, then rebuild `onesheet.html` and the extension. This needs only Python 3:
 
 ```bash
 python3 build.py
@@ -106,6 +120,7 @@ python3 build.py
 | `src/file.js` | Saving, version conflicts, import and export |
 | `src/page.html`, `src/style.css` | Page and styles |
 | `src/doc.py` | The sample workbook |
+| `extension/` | The browser extension; `sheet.html`, `app.js` and `source.js` are built from `src/` |
 
 The tests run in a real browser and need Node.js:
 
@@ -114,7 +129,7 @@ npm install --no-save playwright && npx playwright install chromium
 ```
 
 ```bash
-node tests/sheet.test.js && node tests/file.test.js && node tests/gantt.test.js && node tests/web.test.js
+node tests/sheet.test.js && node tests/file.test.js && node tests/gantt.test.js && node tests/web.test.js && node tests/extension.test.js
 ```
 
 ## Credits and license
