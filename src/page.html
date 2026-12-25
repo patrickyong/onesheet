@@ -16,6 +16,9 @@
                    b i u s = bold italic underline strike, c = text color, bg = fill, al = left|center|right, w = wrap,
                    fs = font size in px, nf = Excel number format, bt br bb bl = borders. Colors are gray red orange
                    yellow green blue purple pink, or #rrggbb.
+  sheets[].gantt   { "header": 1, "task": "A", "start": "B", "end": "C", "days": "D", "progress": "E", "depends": "F", "id": "G",
+                   "zoom": "day|week|month", "show": true, "push": true }   Draws the rows under the header as a Gantt chart.
+                   Only start is required. "depends" cells hold task names or IDs, separated by commas.
   Also: rows, cols, freeze [rows, cols], colW { "A": 120 }, rowH { "1": 40 }, filter { range, hide }.
   Write every "<" inside the JSON as \u003c. In the browser console, see window.onesheet.
 -->
@@ -44,6 +47,12 @@
   <canvas id="cv" aria-hidden="true"></canvas>
   <div id="scr"><div id="size"></div></div>
   <textarea id="ed" rows="1" aria-label="Spreadsheet grid. Type to edit the selected cell" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  <div id="gantt" hidden>
+    <canvas id="gcv" aria-hidden="true"></canvas>
+    <div id="gscr"><div id="gsize"></div></div>
+    <div id="gsplit" role="separator" aria-orientation="vertical" aria-label="Resize the chart" tabindex="0"></div>
+    <div id="gbar" role="toolbar" aria-label="Gantt chart"><button data-z="day">Day</button><button data-z="week">Week</button><button data-z="month">Month</button><i></i><button data-g="now">Today</button><button data-g="more" aria-label="Chart options" aria-haspopup="menu">⋯</button><button data-g="x" aria-label="Hide the chart">✕</button></div>
+  </div>
   <div id="find" hidden><input id="fq" placeholder="Find" aria-label="Find"><input id="fr" placeholder="Replace with" aria-label="Replace with"><span id="fn"></span><button data-f="prev" aria-label="Previous match">↑</button><button data-f="next" aria-label="Next match">↓</button><button data-f="one">Replace</button><button data-f="all">Replace all</button><button data-f="x" aria-label="Close">✕</button></div>
   <div id="live" class="sr" aria-live="polite"></div>
 </main>
@@ -54,6 +63,7 @@
 </footer>
 <div id="sugg" hidden></div>
 <div id="pop" hidden></div>
+<div id="gtip" hidden></div>
 <div id="toasts" role="status"></div>
 <dialog id="dlg"></dialog>
 <input type="file" id="pick" accept=".xlsx,.csv,.tsv,.txt,.html" hidden>

@@ -9,11 +9,22 @@ Download [`onesheet.html`](onesheet.html) and open it in Chrome or Edge. Click *
 - Over 100 functions, including `SUMIFS`, `XLOOKUP`, `SUMPRODUCT`, date and loan functions, with suggestions as you type
 - Multiple sheets, undo, drag to fill, sort, filter, frozen rows and columns, find and replace
 - Number formats, colors, borders, text sizes and wrapping
+- Gantt chart beside any table of tasks: drag bars to change the dates in the cells, with dependencies, milestones and progress
 - Import and export `.xlsx` and `.csv`; copy and paste with Excel and Google Sheets
 - Unsaved changes are kept in the browser, and if the file changed elsewhere you choose which version to keep
 - Light and dark themes, and a layout that works on phones
 
-Not included yet: charts, merged cells, conditional formatting, pivot tables, and functions that fill several cells (`FILTER`, `UNIQUE`).
+Not included yet: bar, line and pie charts, merged cells, conditional formatting, pivot tables, and functions that fill several cells (`FILTER`, `UNIQUE`).
+
+## Gantt chart
+
+Click a cell in a table with a task name, a start date, and an end date or number of days, then click **Gantt**. On a sheet without one, the same button offers a ready-made project plan.
+
+- Drag a bar to move a task, or its edge to change its length. Drag on an empty row that has a task name to give it dates.
+- A task with no end date is a milestone. End dates count as working on that day.
+- **Depends on** holds task names or IDs, separated by commas. Tasks that would start too early move along when you drag; a red arrow marks one that still does.
+- Dates worked out by a formula are never overwritten. Fill a task's cell with a color to color its bar.
+- The chart is not part of `.xlsx` exports or printouts.
 
 ## For scripts and AI agents
 
@@ -33,6 +44,7 @@ python3 build.py
 | `src/model.js` | Workbook, undo, inserting and deleting, fill, sort |
 | `src/xlsx.js` | `.xlsx` reading and writing |
 | `src/app.js` | Grid drawing, editing, menus, clipboard |
+| `src/gantt.js` | Gantt chart |
 | `src/file.js` | Saving, conflicts, drafts, import and export |
 | `src/doc.py` | The sample workbook |
 
@@ -43,7 +55,7 @@ npm install --no-save playwright && npx playwright install chromium
 ```
 
 ```bash
-node tests/sheet.test.js && node tests/file.test.js
+node tests/sheet.test.js && node tests/file.test.js && node tests/gantt.test.js
 ```
 
 ## Credits

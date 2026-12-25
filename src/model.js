@@ -1,7 +1,7 @@
 /* ---------- document model: load, serialize, change, undo ---------- */
 const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 12);
 const DEF_W = 100, DEF_H = 25;
-function newSheet(name, o = {}) { return { name, rows: 1000, cols: 26, fr: 0, fc: 0, cells: new Map(), styles: new Map(), colW: new Map(), rowH: new Map(), filter: null, cache: new Map(), busy: new Set(), used: null, geo: null, view: { r: 0, c: 0, hr: 0, hc: 0, x: 0, y: 0 }, ...o }; }
+function newSheet(name, o = {}) { return { name, rows: 1000, cols: 26, fr: 0, fc: 0, cells: new Map(), styles: new Map(), colW: new Map(), rowH: new Map(), filter: null, gantt: null, cache: new Map(), busy: new Set(), used: null, geo: null, view: { r: 0, c: 0, hr: 0, hc: 0, x: 0, y: 0 }, ...o }; }
 const parseA1 = s => { const m = /^\$?([A-Z]{1,3})\$?(\d{1,7})(?::\$?([A-Z]{1,3})\$?(\d{1,7}))?$/i.exec(s.trim()); if (!m) return null; const a = { r: m[2] - 1, c: colNum(m[1]) }, b = m[3] ? { r: m[4] - 1, c: colNum(m[3]) } : a;
   if (Math.min(a.r, b.r) < 0 || Math.max(a.r, b.r) >= MAXR || Math.max(a.c, b.c) >= COLS) return null; return { r1: Math.min(a.r, b.r), c1: Math.min(a.c, b.c), r2: Math.max(a.r, b.r), c2: Math.max(a.c, b.c) }; };
 const boxA1 = b => addr(b.r1, b.c1) + (b.r1 === b.r2 && b.c1 === b.c2 ? '' : ':' + addr(b.r2, b.c2));
@@ -19,6 +19,7 @@ function fromJSON(j) {
     for (const c in s.colW || {}) if (/^[A-Z]{1,3}$/.test(c)) S.colW.set(colNum(c), Math.max(20, +s.colW[c] || DEF_W));
     for (const r in s.rowH || {}) if (r > 0) S.rowH.set(r - 1, Math.max(12, +s.rowH[r] || DEF_H));
     if (s.filter && parseA1(s.filter.range || '')) { const h = {}; for (const c in s.filter.hide || {}) h[colNum(c)] = s.filter.hide[c].map(String); S.filter = { ...parseA1(s.filter.range), hide: h }; }
+    if (s.gantt && typeof s.gantt === 'object') { const x = s.gantt, c = v => typeof v === 'string' && /^[A-Z]{1,3}$/i.test(v) ? colNum(v) : -1, G = { r: int(x.header, 1, MAXR) - 1, task: c(x.task), start: c(x.start), end: c(x.end), days: c(x.days), prog: c(x.progress), dep: c(x.depends), id: c(x.id), zoom: /^(day|week|month)$/.test(x.zoom) ? x.zoom : 'week', show: x.show !== false, push: x.push !== false, w: +x.width || .5 }; if (G.start >= 0) S.gantt = G; }
     D.sheets.push(S);
   }
   D.active = Math.min(D.sheets.length - 1, Math.max(0, j.active | 0)); return D;
@@ -38,6 +39,7 @@ function serialize(D = doc) { // one spreadsheet row per line, so diffs and scri
     if (S.fr || S.fc) head.freeze = [S.fr, S.fc];
     if (S.colW.size) head.colW = Object.fromEntries([...S.colW].sort((a, b) => a[0] - b[0]).map(([c, w]) => [colName(c), w])); if (S.rowH.size) head.rowH = Object.fromEntries([...S.rowH].map(([r, h]) => [r + 1, h]));
     if (f) head.filter = { range: boxA1(f), hide: Object.fromEntries(Object.entries(f.hide).map(([c, v]) => [colName(+c), v])) };
+    if (S.gantt) { const G = S.gantt, o = { header: G.r + 1 }; for (const [k, n] of [['task', 'task'], ['start', 'start'], ['end', 'end'], ['days', 'days'], ['prog', 'progress'], ['dep', 'depends'], ['id', 'id']]) if (G[k] >= 0) o[n] = colName(G[k]); head.gantt = { ...o, zoom: G.zoom, show: G.show, push: G.push, width: G.w }; }
     return q(head).slice(0, -1) + ',\n"cells":{' + (rows.size ? '\n' + [...rows.values()].map(r => r.join(',')).join(',\n') + '\n' : '') + '},\n"styles":[' + stylesOut(S).map(x => '\n' + q(x)).join(',') + ']}';
   });
   const h = q({ format: 'onesheet/workbook', version: 1, id: D.id, title: D.title, saved: D.saved, active: D.active });
@@ -85,6 +87,7 @@ function insDel(S, axis, at, n) {
   const fz = row ? 'fr' : 'fc'; if (S[fz] > at) prop(S, fz, del ? Math.max(at, S[fz] - del) : S[fz] + n);
   if (S.filter) { const f = S.filter, s = row ? span(f.r1, f.r2) : span(f.c1, f.c2), gone = row && del && f.r1 >= at && f.r1 < end;
     if (!s || gone) prop(S, 'filter', null); else { const h = {}; for (const c in f.hide) { const x = row ? +c : mv(+c); if (x >= 0) h[x] = f.hide[c]; } prop(S, 'filter', row ? { ...f, r1: s[0], r2: s[1], hide: h } : { ...f, c1: s[0], c2: s[1], hide: h }); } }
+  if (S.gantt) { const G = { ...S.gantt }; if (row) G.r = mv(G.r); else for (const k of ['task', 'start', 'end', 'days', 'prog', 'dep', 'id']) if (G[k] >= 0) G[k] = mv(G[k]); prop(S, 'gantt', G.r < 0 || G.start < 0 ? null : G); }
   prop(S, lim, S[lim] + n);
 }
 function renameSheet(S, name) {
