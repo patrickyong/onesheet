@@ -9,7 +9,7 @@ const baseId = () => baseText.length + ':' + crc32(new TextEncoder().encode(base
 const pageHTML = json => withDoc(SOURCE, json);
 function status() { const s = $('status'), c = $('connect'); s.className = conflict || saveErr ? 'bad' : dirty && !handle ? 'warn' : ''; s.title = saveErr;
   s.textContent = conflict ? 'Changed elsewhere' : saveErr ? 'Could not save' : saving || (dirty && handle) ? 'Saving…' : handle ? '● Saved · ' + handle.name : dirty ? (draftOK ? 'Unsaved · kept in this browser' : 'Unsaved changes') : '';
-  c.hidden = !!handle && !saveErr && !conflict; c.textContent = conflict ? 'Choose a version' : saveErr ? 'Try again' : !window.showOpenFilePicker ? 'Download copy' : pending ? 'Resume saving' : 'Save to this file'; }
+  c.hidden = !!handle && !saveErr && !conflict; c.textContent = conflict ? 'Choose a version' : saveErr ? 'Try again' : !window.showOpenFilePicker ? 'Download copy' : pending ? 'Resume saving' : location.protocol === 'file:' ? 'Save to this file' : 'Save a copy'; }
 let draftOK = true, pending = null; const DK = () => 'onesheet-draft:' + HERE + ':' + doc.id;
 function markDirty() { dirty = true; if (handle && !conflict) { clearTimeout(saveT); saveT = setTimeout(write, 500); } clearTimeout(draftT); draftT = setTimeout(draft, 400); status(); }
 function draft() { clearTimeout(draftT); if (dirty) draftOK = store.set(DK(), JSON.stringify({ base: baseId(), at: Date.now(), doc: serialize() })); status(); }

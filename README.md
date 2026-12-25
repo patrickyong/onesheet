@@ -4,12 +4,18 @@
 
 Open the file in a browser and start typing. The app and your data travel together, so you can email it, keep it on a USB stick or put it in git. There is no server, install or account, and it works offline.
 
+**[Try it in your browser](https://patrickyong.github.io/onesheet/)** · [Get your own copy](#get-started)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/gantt-dark.png">
   <img src="docs/gantt-light.png" alt="A project plan in Onesheet: a table of tasks on the left, and on the right a Gantt chart with one bar per row, dependency arrows and milestones">
 </picture>
 
 ## Get started
+
+The quickest way in Chrome or Edge is to open the [live demo](https://patrickyong.github.io/onesheet/) and click **Save a copy**. The demo runs entirely in your browser: nothing you type is sent anywhere.
+
+Or download the file from here:
 
 1. Open [`onesheet.html`](onesheet.html) on GitHub and click the **Download raw file** button (the arrow above the code).
 2. Open the downloaded file in **Chrome** or **Edge**. It starts with a sample workbook.
@@ -108,7 +114,7 @@ npm install --no-save playwright && npx playwright install chromium
 ```
 
 ```bash
-node tests/sheet.test.js && node tests/file.test.js && node tests/gantt.test.js
+node tests/sheet.test.js && node tests/file.test.js && node tests/gantt.test.js && node tests/web.test.js
 ```
 
 ## Credits and license
