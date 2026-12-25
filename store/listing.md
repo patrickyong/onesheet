@@ -11,6 +11,7 @@ Text and answers to paste into the Chrome Web Store and Microsoft Edge Add-ons f
 | Store logo, Edge (300×300) | `store/logo-300.png` |
 | Screenshots (1280×800) | `store/screenshot-1.png` to `store/screenshot-3.png`, in that order |
 | Small promo tile (440×280) | `store/promo-440x280.png` |
+| Marquee or large promo tile (1400×560) | `store/marquee-1400x560.png` |
 
 ## Listing
 
@@ -20,9 +21,9 @@ Text and answers to paste into the Chrome Web Store and Microsoft Edge Add-ons f
 
 > A spreadsheet in the side panel, one click or shortcut away on any page. Works offline and keeps your data in this browser.
 
-**Category:** the closest to productivity or tools
+**Category:** Tools
 
-**Language:** English
+**Language:** English (United States)
 
 **Description:**
 
