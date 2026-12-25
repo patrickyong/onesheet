@@ -1,5 +1,5 @@
 // The browser extension, loaded into Chromium. Run: node tests/extension.test.js
-const {chromium}=require('playwright'),fs=require('fs'),os=require('os'),path=require('path'),E=path.join(__dirname,'../extension');let bad=0;const ok=(l,c,x)=>{console.log(c?'ok  ':'FAIL',l,c?'':JSON.stringify(x));if(!c)bad++};
+const {chromium}=require('playwright'),fs=require('fs'),os=require('os'),path=require('path'),E=process.env.EXT||path.join(__dirname,'../extension');let bad=0;const ok=(l,c,x)=>{console.log(c?'ok  ':'FAIL',l,c?'':JSON.stringify(x));if(!c)bad++};
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'onesheet-'));const start=()=>chromium.launchPersistentContext(dir,{channel:'chromium',args:['--disable-extensions-except='+E,'--load-extension='+E],viewport:{width:400,height:760},acceptDownloads:true});let x=await start();
 try{let w=x.serviceWorkers()[0]||await x.waitForEvent('serviceworker',{timeout:10000});const id=w.url().split('/')[2],U=`chrome-extension://${id}/sheet.html`;
 const open=async u=>{const p=await x.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>ok('no errors',false,e.message));p.on('console',m=>{if(m.type()==='error')ok('no console errors',false,m.text())});await p.goto(u);await p.waitForFunction(()=>window.onesheet);return p};

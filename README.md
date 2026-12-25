@@ -37,7 +37,7 @@ Press **Alt+Shift+S** (Option+Shift+S on a Mac) or click the Onesheet button to 
 
 - The panel always opens the same workbook, and saves as you type. The File menu can also open it in a full tab; the two stay in sync.
 - The workbook is kept in this browser only, separate from any Onesheet files you have. **Removing the extension deletes it**, so use **File › Download a copy** for backups.
-- The extension cannot read the pages you visit, and sends nothing anywhere.
+- The extension cannot read the pages you visit, and sends nothing anywhere. See the [privacy policy](https://patrickyong.github.io/onesheet/privacy.html).
 
 ## What it does
 
@@ -109,6 +109,8 @@ Edit the files in `src/`, then rebuild `onesheet.html` and the extension. This n
 ```bash
 python3 build.py
 ```
+
+To make the zip for the Chrome and Edge stores, run `python3 build.py --store`. The listing text and images are in `store/`.
 
 | File | What it holds |
 |---|---|
